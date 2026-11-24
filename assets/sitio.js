@@ -30,6 +30,41 @@
     rev.forEach(function (el) { el.classList.add('visto'); });
   }
 
+  // Proyectos en pila: al bajar, la tarjeta de debajo sube y la de arriba se encoge y oscurece
+  var pila = document.querySelectorAll('.pila-item');
+  var calmado = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 560px)');
+  if (pila.length > 1) {
+    var pendiente = false;
+    var pintar = function () {
+      pendiente = false;
+      for (var i = 0; i < pila.length; i++) {
+        var tarjeta = pila[i].firstElementChild;
+        var p = 0;
+        if (!(calmado && calmado.matches) && i < pila.length - 1) {
+          var a = pila[i].getBoundingClientRect(), b = pila[i + 1].getBoundingClientRect();
+          p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+        }
+        tarjeta.style.setProperty('--esc', (1 - p * 0.07).toFixed(4));
+        tarjeta.style.setProperty('--luz', (1 - p * 0.5).toFixed(3));
+      }
+    };
+    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+    // Si una tarjeta es más alta que la pantalla, se fija más arriba para que se vea entera (botones incluidos)
+    var ajustar = function () {
+      for (var i = 0; i < pila.length; i++) {
+        pila[i].style.top = '';
+        var base = parseFloat(getComputedStyle(pila[i]).top) || 0;
+        var hueco = window.innerHeight - pila[i].offsetHeight - 12;
+        if (hueco < base) pila[i].style.top = hueco + 'px';
+      }
+      pintar();
+    };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', ajustar);
+    window.addEventListener('load', ajustar);
+    ajustar();
+  }
+
   // Microsoft Clarity solo con permiso (LSSI art. 22.2): el script no se carga
   // hasta que el visitante pulsa «Aceptar», y la elección se guarda en el navegador.
   // Además se le manda la señal de consentimiento que Microsoft pide para la UE.
