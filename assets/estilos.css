@@ -537,6 +537,8 @@ a.card.dato:hover .grande { color: var(--gold2); }
 .avance span { color: var(--mute); }
 .tienda > .boton { align-self: flex-start; margin-top: auto; }
 @media (max-width: 1020px) { .tiendas { grid-template-columns: 1fr; } }
+/* Si el número de apps es impar, la última queda centrada */
+@media (min-width: 1021px) { .tiendas > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); } }
 @media (max-width: 680px) {
   .avance li { grid-template-columns: 1fr; gap: 2px; }
   .tel-fila { gap: 8px; padding: 14px 10px; }
