@@ -506,3 +506,42 @@ a.card.dato:hover .grande { color: var(--gold2); }
   .pila-item { position: static; margin-bottom: 16px; }
   .pila-card { transform: none; filter: none; }
 }
+/* ---------- Apps: estado en las tiendas, teléfonos y avances ---------- */
+.estados { display: flex; flex-wrap: wrap; gap: 6px; }
+.estados span, .avance li { --c: var(--ok); }
+.estados span { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; border: 1px solid var(--line2); border-radius: 99px; padding: 4px 11px 4px 9px; color: var(--txt); background: rgba(10, 11, 13, .5); }
+.estados span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+.estados .curso, .avance .curso { --c: var(--gold); }
+.estados .pend, .avance .pend { --c: var(--dim); }
+.tel { position: relative; aspect-ratio: 390 / 844; border-radius: 18% / 8.4%; background: #08090b; padding: 2.4%; border: 1px solid var(--line2); box-shadow: 0 24px 50px rgba(0, 0, 0, .55); }
+.tel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 15.6% / 7.3%; }
+.tel::after { content: ''; position: absolute; top: 3.6%; left: 50%; transform: translateX(-50%); width: 30%; height: 3%; border-radius: 99px; background: #08090b; }
+.escena.trio { display: flex; justify-content: center; align-items: center; gap: 4%; padding: 2% 0 4%; }
+.escena.trio .tel { width: 30%; }
+.escena.trio .tel:nth-child(2) { width: 34%; z-index: 1; }
+.escena.trio .tel:not(:nth-child(2)) { transform: translateY(6%); opacity: .92; }
+.tiendas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.tienda { display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2.6vw, 32px); }
+.tienda-cab { display: flex; align-items: center; gap: 14px; }
+.tienda-cab img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.tienda-cab h3 { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+.tienda-cab span { font-size: .86rem; color: var(--mute); }
+.tel-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px 16px; border-radius: 16px; background: radial-gradient(ellipse 80% 70% at 50% 40%, rgba(224, 177, 94, .1), transparent 72%), var(--ink); border: 1px solid var(--line); }
+.tel-fila.uno { grid-template-columns: 1fr 2.4fr; align-items: center; }
+.tel-fila .tablet { width: 100%; height: auto; border-radius: 14px; border: 6px solid #08090b; box-shadow: 0 24px 50px rgba(0, 0, 0, .55); }
+.avance { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+.avance li { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px 0 8px 26px; font-size: .9rem; }
+.avance li::before { content: ''; position: absolute; left: 0; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+.avance li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 28px; bottom: -6px; width: 1px; background: var(--line2); }
+.avance b { font-weight: 500; }
+.avance span { color: var(--mute); }
+.tienda > .boton { align-self: flex-start; margin-top: auto; }
+@media (max-width: 1020px) { .tiendas { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .avance li { grid-template-columns: 1fr; gap: 2px; }
+  .tel-fila { gap: 8px; padding: 14px 10px; }
+  .pila-texto .estados span { font-size: .72rem; }
+}
+.estados a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ficha .botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.escaparate .escena.trio { width: 96%; }
