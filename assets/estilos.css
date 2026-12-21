@@ -612,6 +612,11 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
 .insignia b { font-size: 1.16rem; font-weight: 600; letter-spacing: -.01em; }
 .insignia.pronto { background: rgba(10, 11, 13, .4); color: var(--mute); border-style: dashed; cursor: default; }
 .insignia.pronto em { font-style: normal; font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(224, 177, 94, .45); border-radius: 99px; padding: 3px 8px; margin-left: 4px; white-space: nowrap; }
+/* Insignias oficiales de Apple y Google (sin modificar el dibujo) */
+.insignia.oficial { height: auto; padding: 0; border: 0; border-radius: 9px; background: none; gap: 10px; }
+.insignia.oficial img { display: block; height: 48px; width: auto; }
+.insignia.oficial.pronto { background: none; border: 0; }
+.pendiente-play { align-self: center; font-size: .9rem; color: var(--mute); white-space: nowrap; }
 .app-info .botones { margin-top: 2px; }
 .app-telefonos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); align-items: center; padding: 4% 2%; }
 .app-telefonos .tel { transition: transform .6s cubic-bezier(.2, .7, .2, 1); transform: translateY(5%); }
@@ -651,6 +656,9 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
   .insignia { flex: 1 1 0; min-width: 0; height: 50px; padding: 0 12px; justify-content: center; }
   .insignia b { font-size: 1.02rem; }
   .insignia.pronto { flex-basis: 100%; }
+  .insignia.oficial { flex: 0 0 auto; height: auto; padding: 0; }
+  .insignia.oficial.pronto { flex-basis: auto; }
+  .insignia.oficial img { height: 44px; }
   .app-info .botones .boton { flex: 1 1 auto; }
   .app-telefonos { padding: 9% 0 7%; }
   .hero-copy .botones .boton { flex: 1 1 auto; }
