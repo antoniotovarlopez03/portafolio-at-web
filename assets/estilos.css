@@ -547,3 +547,127 @@ a.card.dato:hover .grande { color: var(--gold2); }
 .estados a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ficha .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .escaparate .escena.trio { width: 96%; }
+
+/* ==========================================================================
+   Rediseño 12/2026: las apps (App Store y Google Play) como protagonistas
+   ========================================================================== */
+.hero-apps { padding-top: clamp(36px, 5vw, 72px); }
+.hero-rejilla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.hero-copy .arriba { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.hero-copy h1 { margin: 24px 0 24px; font-size: clamp(3.1rem, 7vw, 6.4rem); }
+.hero-copy h1 em { font-style: italic; }
+.hero-copy .botones { margin-top: 32px; }
+.marcador { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.marcador li { display: flex; align-items: center; gap: 13px; padding: 12px 20px 12px 15px; border: 1px solid var(--line2); border-radius: 16px; background: rgba(18, 19, 24, .75); }
+.marcador .ico { width: 26px; height: 26px; flex: none; color: var(--txt); }
+.marcador b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+.marcador span { display: block; font-size: .84rem; color: var(--mute); line-height: 1.3; margin-top: 3px; }
+
+.hero-telefonos { position: relative; display: block; height: clamp(440px, 44vw, 600px); }
+.hero-telefonos::before { content: ''; position: absolute; inset: 4% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(224, 177, 94, .22), rgba(124, 92, 255, .1) 55%, transparent 100%); filter: blur(10px); }
+.hero-telefonos .tel { position: absolute; top: 50%; left: 50%; width: min(36%, 222px); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.hero-telefonos .t-cen { width: min(42%, 262px); z-index: 2; transform: translate(-50%, -50%); box-shadow: 0 40px 90px rgba(0, 0, 0, .7); }
+.hero-telefonos .t-izq { transform: translate(-122%, -45%) rotate(-7deg); }
+.hero-telefonos .t-der { transform: translate(22%, -45%) rotate(7deg); }
+.hero-telefonos:hover .t-izq { transform: translate(-130%, -47%) rotate(-9deg); }
+.hero-telefonos:hover .t-der { transform: translate(30%, -47%) rotate(9deg); }
+.flot { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 99px; font-size: .82rem; font-weight: 500; color: var(--txt); background: rgba(18, 19, 24, .88); border: 1px solid var(--line2); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; animation: flotar 6s ease-in-out infinite; }
+.flot img { width: 28px; height: 28px; border-radius: 8px; }
+.flot.f1 { left: 0; top: 12%; }
+.flot.f2 { left: 50%; bottom: 3%; margin-left: -56px; animation-delay: -2s; }
+.flot.f3 { right: 0; top: 22%; animation-delay: -4s; }
+@keyframes flotar { 50% { transform: translateY(-7px); } }
+
+/* Apps: una ficha grande por app */
+.apps-lista { display: grid; gap: clamp(20px, 3vw, 32px); }
+.app-show {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 60px);
+  padding: clamp(24px, 3.8vw, 56px); border-radius: 28px; overflow: hidden;
+  border: 1px solid var(--line); border-top-color: rgba(244, 241, 234, .18);
+  background: radial-gradient(80% 95% at 82% 50%, var(--brillo), transparent 66%), var(--card);
+  scroll-margin-top: 96px;
+}
+.app-show:nth-child(even) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); background: radial-gradient(80% 95% at 18% 50%, var(--brillo), transparent 66%), var(--card); }
+.app-show:nth-child(even) .app-info { order: 2; }
+.app-info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.app-info .num { font-family: var(--mono); font-size: .75rem; color: var(--mute); letter-spacing: .04em; }
+.app-info .num b { color: var(--gold); font-weight: 500; }
+.app-nombre { display: flex; align-items: center; gap: 18px; }
+.app-nombre img { width: 76px; height: 76px; flex: none; border-radius: 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, .5); }
+.app-nombre h3 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
+.app-nombre .tipo { display: block; margin-top: 8px; font-size: .93rem; color: var(--mute); line-height: 1.35; }
+.app-info > p { font-size: 1rem; line-height: 1.6; }
+.disponible { display: grid; gap: 10px; padding-top: 2px; }
+.disp-tit { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.insignias { display: flex; flex-wrap: wrap; gap: 10px; }
+.insignia {
+  display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 20px 0 15px; border-radius: 13px;
+  background: #000; color: #fff; border: 1px solid rgba(244, 241, 234, .3);
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, .45); }
+.insignia .ico { width: 25px; height: 25px; flex: none; }
+.insignia > span { display: flex; flex-direction: column; line-height: 1.08; }
+.insignia small { font-size: .68rem; letter-spacing: .02em; opacity: .82; }
+.insignia b { font-size: 1.16rem; font-weight: 600; letter-spacing: -.01em; }
+.insignia.pronto { background: rgba(10, 11, 13, .4); color: var(--mute); border-style: dashed; cursor: default; }
+.insignia.pronto em { font-style: normal; font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(224, 177, 94, .45); border-radius: 99px; padding: 3px 8px; margin-left: 4px; white-space: nowrap; }
+.app-info .botones { margin-top: 2px; }
+.app-telefonos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); align-items: center; padding: 4% 2%; }
+.app-telefonos .tel { transition: transform .6s cubic-bezier(.2, .7, .2, 1); transform: translateY(5%); }
+.app-telefonos .tel:nth-child(2) { transform: translateY(-5%) scale(1.07); z-index: 1; box-shadow: 0 34px 70px rgba(0, 0, 0, .65); }
+.app-show:hover .app-telefonos .tel:first-child { transform: translateY(3%) rotate(-2deg); }
+.app-show:hover .app-telefonos .tel:last-child { transform: translateY(3%) rotate(2deg); }
+
+/* Fichas de Proyectos: insignias dentro de la ficha */
+.ficha .disponible { margin: 16px 0 2px; }
+.ficha .insignias .insignia { margin-top: 0; }
+
+@media (max-width: 1020px) {
+  .hero-rejilla { grid-template-columns: 1fr; }
+  .hero-telefonos { height: clamp(400px, 64vw, 560px); max-width: 640px; width: 100%; margin: 0 auto; }
+  .app-show, .app-show:nth-child(even) { grid-template-columns: 1fr; background: radial-gradient(90% 60% at 50% 20%, var(--brillo), transparent 70%), var(--card); }
+  .app-show:nth-child(even) .app-info { order: 0; }
+  .app-telefonos { order: -1; max-width: 560px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 680px) {
+  .hero-copy h1 { font-size: clamp(2.8rem, 13vw, 3.6rem); }
+  .marcador { margin-top: 28px; }
+  .hero-telefonos { height: 400px; }
+  .hero-telefonos .tel { width: 36%; }
+  .hero-telefonos .t-cen { width: 42%; }
+  .hero-telefonos .t-izq { transform: translate(-112%, -46%) rotate(-7deg); }
+  .hero-telefonos .t-der { transform: translate(12%, -46%) rotate(7deg); }
+  .flot { font-size: .74rem; padding: 5px 11px 5px 5px; }
+  .flot img { width: 24px; height: 24px; }
+  .flot.f1 { top: 4%; }
+  .flot.f3 { top: auto; bottom: 14%; }
+  .flot.f2 { bottom: 0; }
+  .app-show { padding: 18px 18px 24px; border-radius: 22px; gap: 18px; }
+  .app-nombre { gap: 14px; }
+  .app-nombre img { width: 60px; height: 60px; border-radius: 14px; }
+  .app-nombre h3 { font-size: 2.2rem; }
+  .app-info > p { font-size: .95rem; }
+  .insignia { flex: 1 1 0; min-width: 0; height: 50px; padding: 0 12px; justify-content: center; }
+  .insignia b { font-size: 1.02rem; }
+  .insignia.pronto { flex-basis: 100%; }
+  .app-info .botones .boton { flex: 1 1 auto; }
+  .app-telefonos { padding: 9% 0 7%; }
+  .hero-copy .botones .boton { flex: 1 1 auto; }
+  .marcador { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .marcador li { padding: 11px 12px; gap: 10px; align-items: flex-start; }
+  .marcador .ico { width: 20px; height: 20px; margin-top: 2px; }
+  .marcador b { font-size: 1.3rem; }
+  .marcador span { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flot { animation: none; }
+  .hero-telefonos .tel, .app-telefonos .tel { transition: none; }
+}
+/* Proyectos: el escaparate con teléfonos acompaña a la ficha al bajar */
+@media (min-width: 1021px) {
+  .escaparate:has(.trio) { position: sticky; top: 96px; align-self: start; min-height: min(calc(100vh - 130px), 720px); }
+  .escaparate .escena.trio { width: 100%; }
+  .escaparate .escena.trio .tel { width: 31%; }
+  .escaparate .escena.trio .tel:nth-child(2) { width: 36%; }
+}
