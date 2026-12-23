@@ -697,3 +697,14 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
 .marcador .mi img { width: 20px; height: 20px; border-radius: 5px; }
 .marcador .nota { display: block; margin-top: 6px; white-space: nowrap; font-size: .78rem; color: var(--gold); }
 @media (max-width: 560px) { .marcador .mini { flex-direction: column; gap: 5px; } .marcador .mi { font-size: .78rem; } .marcador .mi img { width: 18px; height: 18px; } }
+
+/* Datos reales: PageSpeed y valoraciones */
+.notas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 18px; }
+.notas span { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; color: var(--mute); }
+.notas b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-family: var(--mono); font-size: .8rem; font-weight: 500; color: var(--ok); border: 2px solid color-mix(in srgb, var(--ok) 70%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.notas small { flex-basis: 100%; font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.web-app .notas { margin: 0; padding: 12px 4px 2px; border-top: 1px solid var(--line); gap: 8px 10px; }
+.web-app .notas b { width: 30px; height: 30px; font-size: .74rem; }
+.valoracion { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 14px; font-size: .9rem; color: var(--mute); }
+.valoracion .estrellas { color: var(--gold); letter-spacing: 2px; }
+.valoracion b { color: var(--txt); font-weight: 600; }
