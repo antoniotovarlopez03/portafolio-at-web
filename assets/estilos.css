@@ -582,7 +582,7 @@ a.card.dato:hover .grande { color: var(--gold2); }
 .apps-lista { display: grid; gap: clamp(20px, 3vw, 32px); }
 .app-show {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 60px);
-  padding: clamp(24px, 3.8vw, 56px); border-radius: 28px; overflow: hidden;
+  --pad: clamp(24px, 3.8vw, 56px); padding: var(--pad); border-radius: 28px; overflow: hidden;
   border: 1px solid var(--line); border-top-color: rgba(244, 241, 234, .18);
   background: radial-gradient(80% 95% at 82% 50%, var(--brillo), transparent 66%), var(--card);
   scroll-margin-top: 96px;
@@ -731,3 +731,19 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
 /* Imagen de portada de una app dentro de su caso */
 .card.portada-app { padding: 0; overflow: hidden; }
 .portada-app img { display: block; width: 100%; height: auto; }
+
+/* Ficha con imagen de portada a todo el ancho (Planes Granada) */
+.app-show.con-portada { overflow: hidden; }
+.app-portada { position: relative; order: -2; grid-column: 1 / -1; aspect-ratio: 1200 / 470; margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0; overflow: hidden; }
+.ap-img { position: absolute; inset: 0; display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.ap-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.app-portada:hover .ap-img img { transform: scale(1.015); }
+.ap-tienda { position: absolute; z-index: 1; top: 74.8%; height: 14.6%; border-radius: 8px; transition: box-shadow .25s; }
+.ap-apple { left: 54.3%; width: 17.1%; }
+.ap-google { left: 72.8%; width: 19.2%; }
+.ap-tienda:hover { box-shadow: 0 0 0 2px var(--gold); }
+@media (max-width: 680px) {
+  .app-portada { aspect-ratio: 1200 / 630; margin: -18px -18px 0; }
+  .ap-tienda { top: 68%; height: 13.5%; }
+}
+@media (prefers-reduced-motion: reduce) { .app-portada:hover .ap-img img { transform: none; } }
