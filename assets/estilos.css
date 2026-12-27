@@ -727,3 +727,7 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
   .hero-telefonos.cuatro .flot.f2 { left: 4%; bottom: 0; }
   .hero-telefonos.cuatro .flot.f4 { right: 4%; bottom: 0; }
 }
+
+/* Imagen de portada de una app dentro de su caso */
+.card.portada-app { padding: 0; overflow: hidden; }
+.portada-app img { display: block; width: 100%; height: auto; }
