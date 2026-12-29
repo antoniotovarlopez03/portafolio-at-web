@@ -741,3 +741,16 @@ a.insignia:hover { border-color: var(--gold); transform: translateY(-2px); box-s
 .ap-google { left: 72.8%; width: 19.2%; }
 .ap-tienda:hover { box-shadow: 0 0 0 2px var(--gold); }
 @media (max-width: 680px) { .app-portada { margin: -18px -18px 0; } }
+
+/* Novedad dentro de una app: «Pregúntame» */
+.novedad { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(224, 177, 94, .4); background: rgba(224, 177, 94, .08); color: var(--txt); text-decoration: none; font-size: .95rem; line-height: 1.45; transition: border-color .25s, background .25s; }
+.novedad:hover { border-color: var(--gold); background: rgba(224, 177, 94, .14); }
+.novedad b { flex: none; padding: 4px 10px; border-radius: 99px; background: var(--gold); color: #17130a; font-size: .74rem; font-weight: 600; }
+.card.novedad-app { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 22px; align-items: center; padding: 0; overflow: hidden; color: inherit; text-decoration: none; }
+.novedad-app img { display: block; width: 100%; height: auto; }
+.novedad-app > div { padding: 20px 22px 20px 0; }
+.novedad-app h3 { margin: 12px 0; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.08; }
+.novedad-app p { color: var(--mute); font-size: .95rem; line-height: 1.55; }
+.novedad-app .enl { display: block; margin-top: 16px; color: var(--gold); font-weight: 500; }
+.novedad-app small { display: block; margin-top: 12px; color: var(--mute); font-size: .78rem; }
+@media (max-width: 680px) { .card.novedad-app { gap: 16px; } .novedad-app > div { padding-right: 16px; } .novedad-app p { font-size: .9rem; } }
